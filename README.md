@@ -1,10 +1,24 @@
 # Agent Hub
 
-Agent Hub is a self-hosted control plane for developers and operators running AI agents across providers. It combines routing, persistent memory, sessions, tools, access control, and request telemetry so agents can be operated through one API and dashboard.
+**What did each AI agent see, which model handled the request, and how much did the work cost?**
 
-![Agent Hub dashboard, earlier UI](docs/images/agent-hub-demo.gif)
+I built Agent Hub to answer those questions across providers. The self-hosted API and dashboard bring together model routing, context delivery, session history and usage accounting.
 
-*The animation shows the dashboard as it looked in June 2026, before the October 2026 UI redesign.*
+[Context design](docs/architecture/context-governance.md) · [Accounting example](docs/audits/activity-accounting-2026-10-22/) · [Engineering portfolio](https://elias-leslie.github.io/portfolio/#work)
+
+> **Project status** — This repository preserves the earlier standalone platform for reference. [Aico](https://github.com/elias-leslie/aico) is where I now develop my agent workspace.
+
+![Activity dashboard comparing tool time across two fictional projects](docs/audits/session-efficiency-charts-2026-10-22/activity-desktop.png)
+
+*In this [synthetic example](docs/audits/session-efficiency-charts-2026-10-22/), the dashboard reports 120 seconds of tool time and shows that one of four calls lacks timing data. The percentages describe only the recorded time.*
+
+## Three decisions behind the interface
+
+| Operator question | How Agent Hub answers it |
+| --- | --- |
+| Will the agent see what I previewed? | The preview and delivery paths share an assembler. [Parity tests](backend/tests/services/test_canonical_context_surface_parity.py) compare the content across clients. |
+| Will a retry count the same work twice? | A repeated cost record with the same key and payload counts once. Conflicting payloads are rejected. [See the ingestion tests.](backend/tests/api/test_cost_ingest.py#L65) |
+| How much activity went unmeasured? | Missing durations stay distinct from measured zeros. The [coverage tests](backend/tests/services/test_session_efficiency.py#L72) exercise gaps and capped samples. |
 
 ## What it does
 
@@ -16,7 +30,7 @@ Agent Hub is a self-hosted control plane for developers and operators running AI
 - Enforces per-project daily/monthly cost budgets and per-agent request and token limits.
 - Exposes cost/latency/request dashboards, permissions and audit context, image adapters, and a Python SDK.
 
-## Current scope
+## Scope and dependencies
 
 The repository contains the FastAPI backend, Next.js dashboard, SDKs, shared UI packages, and Hatchet workflows. Configured cloud providers and local OpenAI-compatible endpoints can serve workloads. Anthropic/Claude is catalogued for reference and excluded from workload routing by design; Claude Code instead runs as an external worker that launches the official CLI on the operator's own subscription login, and Agent Hub ingests its transcript.
 
@@ -52,7 +66,7 @@ Before exposing the service beyond loopback, configure strong client/internal se
 `st` is the author's workspace tool; it wraps the standard checks. Contributors can run them directly:
 
 ```bash
-cd backend && uv run ruff check . && uv run ty check app && uv run pytest
+(cd backend && uv run ruff check . && uv run ty check app && uv run pytest)
 pnpm --filter frontend lint && pnpm --filter frontend exec vitest run
 ```
 

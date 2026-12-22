@@ -1,6 +1,4 @@
-# Activity accounting: landed and live
-
-Implemented for task `task-5400247baf744a5f` and landed in Agent Hub main. Independent GPT-6.1 Sol xhigh review found and rechecked two fixes: PostgreSQL JSONB type handling and preference for retained full output over the 2,000-character event summary. The combined source passed managed checks and deployed on 2026-10-22.
+# Activity accounting
 
 Activity now leads with recorded usage and an admin transcript estimate. Project/session rankings and reliably linked tasks show recorded tokens and admin transcript characters. Missing session usage is labelled unavailable; project/task rows count missing-usage sessions. Existing tool occupancy, sample caps, source gaps, task-link rules, retry and stale states remain visible. The sidebar label remains **Activity**.
 
@@ -44,8 +42,6 @@ The isolated SQL fixture executes the actual generated aggregate/event queries a
 
 Focused managed checks: `st check --quick --changed-only` covers architecture, Ruff, Python types, 17 backend tests, Biome, TypeScript, 13 frontend tests and gitleaks. Frontend coverage includes backend-payload validation, accounting/proxy labels, ranking links, legacy-card removal, missing usage, zero values, sample caps, loading/unavailable/empty/error/stale states and retry. The final commit runs the managed quick gate again. Gate details remain in the worktree's ignored `.dev-tools` directory.
 
-The worktree initially had no installed dependency directories. Ignored links to the existing checkout's dependency installations enabled ST checks without changing lockfiles or dependencies. Missing package-level links initially caused React resolution failures; adding those links resolved them. Interim fixture-shape/test failures were fixed before the final passing gate.
-
 ## Files and verification limits
 
 - `backend/app/services/activity_accounting.py`: numeric normalization, argument character counts, transcript aggregation and retained usage partitions.
@@ -58,8 +54,4 @@ The worktree initially had no installed dependency directories. Ignored links to
 - `frontend/src/__tests__/activity-cost-fixture.ts`, `activity-cost.test.tsx`, `fixtures/activity-accounting-snapshot.json`: contract, component and cross-boundary sample evidence.
 - This report.
 
-Design guidance: approved shared product guide revision 3 at `/srv/workspaces/projects/slopminer/profiles/design-shared.json`; the live profile directory has no Agent Hub copy profile, so copy follows the owner voice. Existing dark surfaces, section cards, links and responsive grids are reused. The retained original desktop capture in `docs/audits/activity-cost-2026-10-22/admin-live-desktop.png` was inspected as a baseline; it is not evidence of this change.
-
 **Unmet owner goal:** actual admin causal token spend and admin share of resident working context remain unavailable. This change supplies native token accounting and a prominent, bounded history-text proxy, with that limitation stated in the UI. No dollar allocation, resident-context percentage, avoidable-waste claim, telemetry rewrite or invented task association is supplied.
-
-**Live verification (2026-10-22 16:39 UTC):** The authenticated Agent Hub Activity page rendered the new accounting from the deployed PostgreSQL service. It showed 945,979,536 recorded tokens in the rolling 24-hour window (942,738,095 input, including 925,674,230 cache-read tokens, and 3,241,441 output), 2,010,190 admin transcript characters / 38,984,830 sampled tool characters (5.2%), project and session drill links, and the existing 58.0% measured admin/support tool-time share. The event sample was capped at 20,000 and all provider tokens remained unknown/mixed for causal tool purpose. No task qualified for reliable linkage in that window; the UI showed this explicitly. The old Window Cost card was absent. The standard isolated headless browser could render the route but its API calls were denied (403) because it lacked the owner's authenticated profile; the live verification used the already authenticated Chrome tab. Component tests cover partial, stale, empty and error states, but those states were not reproduced in production. A new focused ST attribution task addresses the remaining command-level text/time gap.

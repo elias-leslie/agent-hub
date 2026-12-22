@@ -100,9 +100,9 @@
     }
   ],
   "fixture_kind": "Actual page components and product CSS under Vite, synthetic API and navigation adapter; no Next shell, hydration, authentication or live-data claim",
-  "fixture_activity_source": "/srv/workspaces/agent-reviews/contracts/session-accounting-synthetic-activity.json",
+  "fixture_activity_source": "session-accounting-synthetic-activity.json",
   "fixture_activity_sha256": "6ac7a9664f094b2971b96dd3ec0cdc33c56d4b8654588c6523833bc45affb1fa",
-  "fixture_sessions_parser_source": "/srv/workspaces/agent-reviews/contracts/session-accounting-synthetic-sessions.json",
+  "fixture_sessions_parser_source": "session-accounting-synthetic-sessions.json",
   "fixture_sessions_sha256": "42968e490171836eb0447c47c4fe3a6518256196997b8a483fc618cb542f20b3",
   "fixture_runtime_sha256": "27422a4565dd45f5aa9ef36e2645aa9da823e21c45d99401578a60d7bdc03351",
   "guide": "shared-product-design revision 3",

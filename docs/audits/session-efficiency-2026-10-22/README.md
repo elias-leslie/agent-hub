@@ -24,16 +24,7 @@ The lean routine appears in a native disclosure, with no mandatory reporting:
 3. At the end, compare equal windows with the same filters/method. Keep substantive work, unknowns and coverage visible. A smaller admin share alone does not prove progress.
 4. Leave the result, session link and one next change in the existing work record or handoff. Use the separate matched-trial evidence for acceptance, quality and the proposed cost goal.
 
-[Live read-only measurements](live.json) were captured with approved existing settings and an explicit PostgreSQL read-only transaction. SQL returns output lengths rather than payloads. No raw transcript copies or credentials were retained. These are real retained-session facts, separate from the synthetic rendering fixture:
-
-| Window ending 2026-10-22 17:53 UTC | Sessions | Recorded tokens | Measured non-wait tool seconds | Admin/support | Unknown/mixed | Calls lacking duration |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Latest hour, all projects | 21 | 100,061,816 | 820.087 | 75.4% | 22.0% | 578 / 1,721 |
-| Previous hour, all projects | 13 | 110,949,735 | 1,271.621 | 84.7% | 13.0% | 569 / 1,638 |
-| Latest hour, Agent Hub/Codex | 9 | 34,470,313 | 272.596 | 50.2% | 48.4% | 246 / 650 |
-| Latest 24 hours, all projects | 126 | 1,004,799,313 | 4,194.777 | 71.6% | 26.2% | 2,332 / 7,150 |
-
-Both hourly global samples are uncapped; the day sample reaches 20,000 events and is partial. All primary provider tokens in these samples have unknown/mixed purpose. The hourly share difference is an observation across different session populations, not a measured optimization. The largest latest-hour repeated family was `st.check`: 31 calls and 251.067 family tool seconds. Other leading families were `st.aico`, `st.commit` and `st.service`; family times can overlap. Inspect necessity and source changes before removing any check.
+[Synthetic session data](../../../frontend/src/__tests__/fixtures/session-efficiency-snapshot.json) exercises the accounting without exposing operator or project identifiers. Use the same window length, filters and coverage limits for comparisons.
 
 Accounting retains its existing one-source precedence and disjoint cache partitions. Provider token totals measure repeated provider input/output, not unique history text. The per-session character footprint estimates sampled arguments plus retained returned text; it is neither billed tokens nor resident working context. Tool intervals are unioned within a session; concurrent sessions add agent-time. Explicit wait-only intervals are excluded. Sampled event span measures elapsed first-to-last retained tool/usage observation, including gaps; it is not full session elapsed time, thinking or idle time. Missing duration, unretained/truncated output, incomplete ingestion and ambiguous wrappers remain unquantified. No causal admin token allocation or avoidable-waste total is invented.
 

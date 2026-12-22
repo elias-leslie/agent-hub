@@ -119,3 +119,11 @@ graphify-out/
 # Generated Docker runtime state
 docker/hatchet-config/*
 !docker/hatchet-config/.gitkeep
+
+# Keep live session and prompt exports out of public audit examples.
+docs/audits/**/live.*
+docs/audits/**/live-*
+docs/audits/**/*-live.*
+docs/audits/**/*-live-*
+docs/audits/context-memory-audit-*.json
+docs/audits/context-prompt-audit-*.json
