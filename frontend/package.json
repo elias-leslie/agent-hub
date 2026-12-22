@@ -28,7 +28,7 @@
     "date-fns": "^4.1.0",
     "lucide-react": "^0.562.0",
     "motion": "^12.0.0",
-    "next": "16.4.1",
+    "next": "16.4.5",
     "prismjs": "^1.30.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
@@ -49,7 +49,7 @@
     "jsdom": "^27.4.0",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vite": "8.1.6",
+    "vite": "8.1.7",
     "vitest": "^5.0.4"
   }
 }
